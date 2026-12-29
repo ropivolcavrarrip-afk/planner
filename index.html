@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мій Естетичний Планер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Indie+Flower&family=Shadows+Into+Light&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fce4ec;
+      --card-bg: #ffffff;
+      --text-color: #4a154b;
+      --accent-color: #ff80ab;
+      --font-family: 'Caveat', cursive;
+      --border-color: #ffcdd2;
+    }
+
+    body.theme-blue {
+      --bg-color: #e1f5fe;
+      --accent-color: #4fc3f7;
+      --text-color: #01579b;
+      --border-color: #b3e5fc;
+    }
+
+    body.theme-burgundy {
+      --bg-color: #4a0e17;
+      --card-bg: #880e4f;
+      --text-color: #fce4ec;
+      --accent-color: #ad1457;
+      --border-color: #4a0e17;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .planner-container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page {
+      background-color: var(--card-bg);
+      border-radius: 25px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border: 2px dashed var(--accent-color);
+      position: relative;
+    }
+
+    h1, h2, h3 { text-align: center; margin: 0 0 15px; }
+    h1 { font-size: 38px; }
+    h2 { font-size: 30px; }
+
+    .controls-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    select, button, input, textarea {
+      font-family: inherit;
+      font-size: 18px;
+      padding: 10px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--accent-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    button {
+      background-color: var(--accent-color);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.1s;
+    }
+
+    button:active { transform: scale(0.95); }
+
+    .mode-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--accent-color);
+      color: var(--text-color);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-color);
+      color: #fff;
+    }
+
+    .tracker-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.6);
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .water-counter { font-size: 28px; font-weight: bold; }
+
+    ul { list-style: none; padding: 0; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px dashed #ddd;
+      font-size: 24px;
+    }
+
+    .task-done { text-decoration: line-through; opacity: 0.5; }
+
+    .input-row { display: flex; gap: 10px; margin-top: 15px; }
+    .input-row input { flex: 1; }
+
+    .stickers-area {
+      min-height: 150px;
+      border: 2px dashed var(--accent-color);
+      border-radius: 20px;
+      position: relative;
+      background: rgba(255,255,255,0.2);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .sticker {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .sticker:hover { transform: scale(1.1); }
+
+    .sticker-tray {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .sticker-tray img {
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      border-radius: 15px;
+      border: 2px solid transparent;
+    }
+
+    .sticker-tray img:hover { border-color: var(--accent-color); }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      box-sizing: border-box;
+      resize: vertical;
+      font-size: 20px;
+    }
+
+    .ai-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    #chatMessages {
+      height: 200px;
+      overflow-y: auto;
+      background: rgba(255,255,255,0.5);
+      padding: 15px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 18px;
+    }
+
+    .msg { padding: 10px 15px; border-radius: 15px; max-width: 85%; line-height: 1.4; }
+    .msg.user { align-self: flex-end; background: var(--accent-color); color: #fff; }
+    .msg.ai { align-self: flex-start; background: rgba(0,0,0,0.05); }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .calendar-day {
+      padding: 10px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .calendar-day.header { font-weight: bold; background: none; }
+    .calendar-day.marked { background: var(--accent-color); color: #fff; }
+
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="planner-container">
+  <!-- Екран привітання та налаштування профілю -->
+  <div class="page" id="profilePage">
+    <h2>👋 Привіт! Ми тебе чекали!</h2>
+    <p style="text-align: center;">Давай налаштуємо твій ідеальний простір.</p>
+    <div class="profile-grid">
+      <div>
+        <label>👤 Як тебе звати?</label>
+        <input id="userNameInput" placeholder="Твоє ім'я" oninput="updateProfile()">
+      </div>
+      <div>
+        <label>🎂 Твій вік:</label>
+        <input id="userAgeInput" type="number" placeholder="Років" oninput="saveData()">
+      </div>
+      <div>
+        <label>⚖️ Вага зараз (кг):</label>
+        <input id="userWeightInput" type="number" placeholder="0" oninput="saveData()">
+      </div>
+      <div>
+        <label>🎯 Цільова вага (кг):</label>
+        <input id="userTargetWeightInput" type="number" placeholder="0" oninput="saveData()">
+      </div>
+    </div>
+    <div style="margin-top: 15px;">
+      <label>✨ Твої головні цілі (СДУГ, схуднення, саморозвиток):</label>
+      <input id="userGoalsInput" style="width: 100%; box-sizing: border-box;" placeholder="Наприклад: Схуднути, структурувати хаос..." oninput="updateProfile()">
+    </div>
+    <p style="margin-top:15px; font-size:18px;">🌐 Мова інтерфейсу: <strong>Українська 🇺🇦</strong></p>
+    <br>
+    <button onclick="document.getElementById('coverPage').scrollIntoView({behavior:'smooth'})">Окей, переходимо до планера! 🎀</button>
+  </div>
+
+  <!-- Обкладинка -->
+  <div class="page" id="coverPage">
+    <h1 id="mai
